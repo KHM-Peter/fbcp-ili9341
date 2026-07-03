@@ -32,7 +32,7 @@ void InitSSD1351()
     SPI_TRANSFER(0xAE/*Sleep Mode On (Display OFF)*/);
 
     SPI_TRANSFER(0xB3/*Set Front Clock Divider/Oscillator Frequency*/, 0xF1/*Divide Ratio=1, Oscillator Frequency=0xF*/); // This controls frame rate -> set to fastest
-    SPI_TRANSFER(0xCA/*Set Multiplex Ratio*/, 95); // This effectively sets the pixel height of the display, set this to 127 for 128x128 OLED, and to 95 for 128x96 OLED. It looks like even the 128x96 OLED has 128x128 bytes worth of internal memory (for hardware scrolling?)
+    SPI_TRANSFER(0xCA/*Set Multiplex Ratio*/, DISPLAY_NATIVE_HEIGHT-1);//Pemu//95); // This effectively sets the pixel height of the display, set this to 127 for 128x128 OLED, and to 95 for 128x96 OLED. It looks like even the 128x96 OLED has 128x128 bytes worth of internal memory (for hardware scrolling?)
     SPI_TRANSFER(0xA0/*Set Remap*/, 0x34/*0x04=BGR<->RGB Swap | 0x10=Vertical swap | 0x20=Enable COM split odd even (this makes pixel addressing sane as one'd expect)*/);
     SPI_TRANSFER(0xA1/*Set Display Start Line*/, 0);
     SPI_TRANSFER(0xA2/*Set Display Offset*/, 0);
